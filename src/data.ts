@@ -8,41 +8,51 @@ export const profile = {
   github: 'https://github.com/omkarswami20',
   linkedin: 'https://linkedin.com/in/omkarswami20',
   resume: '/OmkarSwami-Resume.pdf',
+  summary:
+    'Full stack developer in Mumbai. I was an Associate Software Intern at TechStalwarts from June 2025 to September 2025, then continued as Associate Software Engineer from October 2025. I shipped React and React Native features for inXits through August 2026, and I work on the Fastify migration for the staffing platform.',
 }
 
 export const navItems = [
-  { id: 'workshop', label: 'Workshop' },
   { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
+  { id: 'stack', label: 'Stack' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ] as const
 
-export type ProjectLink = { label: string; href: string }
+export const stats = [
+  { value: '468', label: 'Vitest tests on the Fastify migration' },
+  { value: '9-role', label: 'RBAC ported and checked for parity' },
+  { value: '10+', label: 'UAT and production defects closed' },
+]
+
+export type ProjectLink = {
+  label: string
+  href: string
+}
 
 export type Project = {
   id: string
+  index: string
   name: string
-  tag: string
-  status: string
-  blurb: string
-  points: string[]
+  kicker: string
+  status: 'Live work' | 'Shipped' | 'In progress' | 'Built'
+  summary: string
+  details: string[]
   stack: string[]
   links: ProjectLink[]
-  color: string
-  metric: string
-  metricLabel: string
 }
 
-export const projects: Project[] = [
+export const featuredProjects: Project[] = [
   {
     id: 'vistora',
+    index: '01',
     name: 'Vistora',
-    tag: 'Rental platform',
+    kicker: 'Property rental platform',
     status: 'Shipped',
-    blurb:
+    summary:
       'A Fastify 5 API and a React client. Login is OTP, then MPIN. A refresh token works once, and reuse kills every session.',
-    points: [
+    details: [
       'OTP and MPIN login, with MPINs stored as bcrypt hashes.',
       '15-minute access tokens and single-use refresh tokens saved as SHA-256 hashes.',
       'RTK Query silent refresh, multi-tab token sync, and an MPIN screen lock.',
@@ -53,18 +63,16 @@ export const projects: Project[] = [
       { label: 'API repo', href: 'https://github.com/omkarswami20/Vistora-API' },
       { label: 'Web repo', href: 'https://github.com/omkarswami20/vistora-web' },
     ],
-    color: '#8fbfb0',
-    metric: '37',
-    metricLabel: 'API tests, no database',
   },
   {
     id: 'slotsync',
+    index: '02',
     name: 'SlotSync',
-    tag: 'Booking platform',
+    kicker: 'Consultant booking platform',
     status: 'In progress',
-    blurb:
+    summary:
       'Customers book a free hour. Consultants publish weekly hours in their own time zone. The database refuses a double booking.',
-    points: [
+    details: [
       'Express 5 and TypeScript, Argon2id passwords, and cookie sessions.',
       'Only a SHA-256 hash of the session token is stored.',
       'Customer, consultant, and admin roles, with admin approval.',
@@ -75,18 +83,16 @@ export const projects: Project[] = [
       { label: 'API repo', href: 'https://github.com/omkarswami20/SlotSyncAPI' },
       { label: 'Web repo', href: 'https://github.com/omkarswami20/slotsyncWeb' },
     ],
-    color: '#e4b15a',
-    metric: '409',
-    metricLabel: 'when the slot is already taken',
   },
   {
     id: 'crackit',
+    index: '03',
     name: 'Crackit',
-    tag: 'Interview practice',
+    kicker: 'Interview practice, by writing the code',
     status: 'In progress',
-    blurb:
+    summary:
       'Write the function, run the tests, then check the concept. The React UI stays thin. Grading lives in the Fastify API.',
-    points: [
+    details: [
       'In-browser editor with visible tests in a Web Worker.',
       'Submit grades hidden tests on the server.',
       'Progress, streaks, and spaced repetition.',
@@ -98,18 +104,16 @@ export const projects: Project[] = [
       { label: 'Web repo', href: 'https://github.com/omkarswami20/crackit-web' },
       { label: 'Live UI', href: 'https://crackit-web-alpha.vercel.app' },
     ],
-    color: '#9bb4e0',
-    metric: '513',
-    metricLabel: 'questions across 12 tracks',
   },
   {
     id: 'nexashop',
+    index: '04',
     name: 'NexaShop',
-    tag: 'Spring Boot commerce',
+    kicker: 'Spring Boot commerce',
     status: 'Built',
-    blurb:
+    summary:
       'A multi-role shop. Customers buy, sellers list products, and admins verify sellers. The API is Spring Boot. The storefront is React.',
-    points: [
+    details: [
       'Spring Boot 3.4 and Java 21, with Spring Security and JWT access plus refresh tokens.',
       'MySQL and JPA for catalog, cart, checkout, orders, addresses, and seller verification.',
       'Redis, mail, and OTP flows, plus OpenAPI docs for the API.',
@@ -117,27 +121,48 @@ export const projects: Project[] = [
     ],
     stack: ['Java 21', 'Spring Boot', 'Spring Security', 'MySQL', 'Redis', 'React'],
     links: [{ label: 'Repository', href: 'https://github.com/omkarswami20/nexxa' }],
-    color: '#e3a0b0',
-    metric: '3',
-    metricLabel: 'roles: customer, seller, admin',
   },
 ]
 
-export const extras = [
+export const moreProjects: Project[] = [
   {
+    id: 'mealsync',
+    index: '05',
     name: 'MealSync',
-    note: 'React + Fastify, with live order updates.',
-    href: 'https://mealsync-red.vercel.app',
+    kicker: 'Meal planning and live order updates',
+    status: 'Shipped',
+    summary: 'React + Fastify, with live order updates.',
+    details: [
+      'React, Vite, Redux Toolkit, and RTK Query.',
+      'Fastify API with WebSocket updates for order status.',
+    ],
+    stack: ['React', 'Fastify', 'WebSockets', 'RTK Query'],
+    links: [
+      { label: 'Repo', href: 'https://github.com/omkarswami20/mealsync' },
+      { label: 'Live', href: 'https://mealsync-red.vercel.app' },
+    ],
   },
   {
+    id: 'notiflow',
+    index: '06',
     name: 'Notiflow',
-    note: 'Fastify, PostgreSQL, and Redis.',
-    href: 'https://github.com/omkarswami20/notiflow',
+    kicker: 'Notification service',
+    status: 'In progress',
+    summary: 'Fastify, PostgreSQL, and Redis.',
+    details: ['Fastify, PostgreSQL, and Redis.', 'Still in progress.'],
+    stack: ['TypeScript', 'Fastify', 'PostgreSQL', 'Redis'],
+    links: [{ label: 'Repo', href: 'https://github.com/omkarswami20/notiflow' }],
   },
   {
+    id: 'vaultify',
+    index: '07',
     name: 'Vaultify',
-    note: 'Document upload and verification.',
-    href: 'https://github.com/omkarswami20/vaultify',
+    kicker: 'Document upload and verification',
+    status: 'Shipped',
+    summary: 'Document upload and verification.',
+    details: ['Document upload and verification flow.'],
+    stack: ['JavaScript', 'Node.js', 'React'],
+    links: [{ label: 'Repo', href: 'https://github.com/omkarswami20/vaultify' }],
   },
 ]
 
@@ -157,8 +182,10 @@ export const roles = [
 export const experience = [
   {
     company: 'TechStalwarts',
-    title: 'inXits · Wealth management platform',
+    product: 'inXits — Wealth Management Platform',
+    role: 'Associate Software Intern, then Associate Software Engineer',
     period: 'Jun 2025 — Aug 2026',
+    place: 'Mumbai, India',
     points: [
       'Shipped React web features with Redux Toolkit and RTK Query.',
       'Built the matching React Native screens on the same APIs.',
@@ -167,8 +194,10 @@ export const experience = [
   },
   {
     company: 'TechStalwarts',
-    title: 'Staffing platform · Fastify migration',
+    product: 'Internal Staffing Platform — Backend Migration',
+    role: 'Associate Software Engineer',
     period: 'Oct 2025 — Present',
+    place: 'Mumbai, India',
     points: [
       'Helped move the backend from Next.js to Fastify 5 and TypeScript.',
       'Ported Google OAuth and 9-role RBAC, checked against the old access rules.',
@@ -177,26 +206,71 @@ export const experience = [
   },
 ]
 
-export const skills = [
-  'JavaScript',
-  'TypeScript',
-  'Java',
-  'React',
-  'React Native',
-  'Node.js',
-  'Fastify',
-  'Express',
-  'Spring Boot',
-  'Spring Security',
-  'PostgreSQL',
-  'MySQL',
-  'MongoDB',
-  'Redis',
-  'JWT',
-  'RBAC',
-  'Zod',
-  'Vitest',
+export const skillGroups = [
+  {
+    title: 'Languages',
+    items: ['JavaScript', 'TypeScript', 'Java', 'SQL'],
+  },
+  {
+    title: 'Frontend',
+    items: ['React', 'React Native', 'Redux Toolkit', 'RTK Query'],
+  },
+  {
+    title: 'Backend',
+    items: ['Node.js', 'Fastify', 'Express', 'Spring Boot', 'Spring Security', 'Zod'],
+  },
+  {
+    title: 'Data',
+    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'libSQL / Turso'],
+  },
+  {
+    title: 'Auth & security',
+    items: ['JWT', 'RBAC', 'Server-side sessions', 'bcrypt', 'Argon2id'],
+  },
+  {
+    title: 'Tools',
+    items: ['Git', 'GitHub Actions', 'Postman', 'Vitest'],
+  },
 ]
 
-export const education =
-  'B.Tech, Computer Science · G.H. Raisoni College, Pune · 2020–2024 · CGPA 7.31'
+export const education = {
+  school: 'G.H. Raisoni College of Engineering and Management',
+  place: 'Pune, India',
+  degree: 'B.Tech, Computer Science and Engineering',
+  meta: 'CGPA 7.31 · Full Stack Training 2024–2025 · 2020–2024',
+}
+
+export const terminalFrames = [
+  {
+    label: 'vistora / refresh',
+    lines: [
+      { kind: 'in', text: 'POST /auth/refresh' },
+      { kind: 'ok', text: '200  access + refresh rotated' },
+      { kind: 'dim', text: 'old refresh token is now dead' },
+    ],
+  },
+  {
+    label: 'vistora / reuse',
+    lines: [
+      { kind: 'in', text: 'POST /auth/refresh  (replayed token)' },
+      { kind: 'warn', text: 'reuse detected' },
+      { kind: 'warn', text: 'all sessions revoked' },
+    ],
+  },
+  {
+    label: 'slotsync / booking',
+    lines: [
+      { kind: 'in', text: 'POST /bookings  { startAt }  ×2' },
+      { kind: 'ok', text: '201  slot held' },
+      { kind: 'warn', text: '409  SLOT_TAKEN' },
+    ],
+  },
+  {
+    label: 'staffing / migrate',
+    lines: [
+      { kind: 'in', text: 'proxy  →  Fastify module 03' },
+      { kind: 'ok', text: 'parity fixture  pass' },
+      { kind: 'dim', text: 'legacy route still available to roll back' },
+    ],
+  },
+] as const

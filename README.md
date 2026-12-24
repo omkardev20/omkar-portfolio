@@ -1,4 +1,4 @@
-# Omkar Swami — Night Workshop
+# Omkar Swami — Portfolio
 
 Personal portfolio built from the resume and public GitHub work.
 
